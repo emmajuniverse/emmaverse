@@ -17,9 +17,20 @@ The example below uses a game called **Cat Chase**. Use your own game's name ins
 
 ### Step 1: Get the latest copy
 
-1. Open **GitHub Desktop**.
-2. At the top, check that **Current repository** says **emmaverse**.
-3. Click **Fetch origin**. If the button changes to **Pull origin**, click it too.
+1. Open **Terminal** (press **Command + Space**, type `Terminal`, press **Return**).
+2. Go to your website's folder. Type or paste this, then press **Return**:
+
+```bash
+cd ~/emmaverse
+```
+
+3. Get the latest copy from the internet:
+
+```bash
+git pull
+```
+
+Keep this Terminal window open. You'll use it again in step 7. In Terminal, run one command at a time and wait for it to finish.
 
 ### Step 2: Get your game out of Scratch
 
@@ -62,7 +73,12 @@ Only package games that are yours. If your game uses other people's art, music o
 
 ### Step 4: Put it in your website
 
-1. In GitHub Desktop, click the **Repository** menu, then **Show in Finder**.
+1. In Terminal, run this to open your website's folder in Finder:
+
+```bash
+open .
+```
+
 2. Open the **projects** folder.
 3. Make a new folder (**File → New Folder**). This is your game's **folder name**:
    - use small letters
@@ -112,10 +128,34 @@ const PROJECTS = [
 
 ### Step 7: Send it to the real website
 
-1. Go back to **GitHub Desktop**. Your changes are listed on the left.
-2. In the small **Summary** box at the bottom left, write what you did, like `Add Cat Chase`.
-3. Click **Commit to main**.
-4. Click **Push origin** at the top.
+Go back to your first Terminal window (or open a new one and run `cd ~/emmaverse`).
+
+1. See what you changed:
+
+```bash
+git status
+```
+
+You should see `projects.js` and your new game's folder. If you see something you didn't mean to change, stop and ask for help.
+
+2. Get your changes ready:
+
+```bash
+git add -A
+```
+
+3. Save them with a short note about what you did. Change the words inside the quotes:
+
+```bash
+git commit -m "Add Cat Chase"
+```
+
+4. Send them to the internet:
+
+```bash
+git push
+```
+
 5. Wait a few minutes, then open your website and press **Command + Shift + R**.
 
 🎉 Done!
@@ -135,7 +175,11 @@ const PROJECTS = [
 | "There's a typo in projects.js" | Look for a missing `"`, `,`, `{` or `}`, or curly quotes. |
 | "First project coming soon!" | Your line isn't in `projects.js`, or you haven't saved it. |
 | An error page where the game should be | The folder name must match `id`, and the file must be called `index.html`. |
-| The real website hasn't changed | Did you click **Commit to main** *and* **Push origin**? Then wait a few minutes. |
+| The real website hasn't changed | Did you run `git commit` *and* `git push`? Then wait a few minutes. |
+| `not a git repository` | Run `cd ~/emmaverse` first. |
+| `git push` says `rejected` | Run `git pull`, then `git push` again. If you see `CONFLICT`, ask for help. |
+| `could not read Username` or `Authentication failed` | Run `gh auth login`, then `gh auth setup-git`. |
+| Terminal shows `quote>` | A `"` is missing. Press **Control + C** and type the command again. |
 | A Mac message about "developer tools" | Ask a grown-up to click **Install**, then try again. |
 | GitHub won't accept a very big file | Files over 100 MB are too big. Ask for help. |
 
@@ -149,6 +193,40 @@ Everything you push can be seen by anyone. Use your first name only, and don't p
 
 ## One-time setup (for a grown-up)
 
-1. Make sure the GitHub account used on this computer can push to `emmajuniverse/emmaverse`.
-2. Install GitHub Desktop from https://desktop.github.com, sign in, and use **File → Clone repository** to copy `emmaverse` onto this computer.
-3. After the first push, on github.com go to the repository's **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
+This uses Terminal and the GitHub command line tool (`gh`), which is already installed.
+
+1. Sign in with a GitHub account that can push to `emmajuniverse/emmaverse`. Choose **GitHub.com**, **HTTPS** and **Login with a web browser**:
+
+```bash
+gh auth login
+```
+
+2. Let `git` use that sign-in:
+
+```bash
+gh auth setup-git
+```
+
+3. Copy the website onto the computer. (Skip this if there is already an `emmaverse` folder in the home folder.)
+
+```bash
+gh repo clone emmajuniverse/emmaverse ~/emmaverse
+```
+
+4. Set the name and email shown publicly on every change. Use the first name only, and the private `noreply` address from https://github.com/settings/emails (tick **Keep my email addresses private**):
+
+```bash
+git config --global user.name "Emma"
+```
+
+```bash
+git config --global user.email "PASTE-THE-NOREPLY-ADDRESS-HERE"
+```
+
+5. Make `git pull` behave simply:
+
+```bash
+git config --global pull.rebase true
+```
+
+6. To switch the website on (only once), on github.com go to the repository's **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
