@@ -1,0 +1,61 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  color: #fff;
+  background: linear-gradient(160deg, #1b1145, #4b1d77 60%, #7b2d8e) fixed;
+  text-align: center;
+}
+
+header { padding: 3rem 1rem 1rem; }
+header h1 { margin: 0; font-size: clamp(2.2rem, 8vw, 3.5rem); }
+
+main { max-width: 960px; margin: 0 auto; padding: 1rem; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  display: block;
+  padding: 1.5rem 1rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: #2a1656;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+.card:hover, .card:focus-visible { transform: translateY(-6px) rotate(-1deg); }
+.card .emoji { font-size: 3.5rem; }
+.card h2 { margin: 0.5rem 0 0.25rem; }
+.card p { margin: 0; }
+
+.empty { font-size: 1.4rem; margin-top: 3rem; }
+
+nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1rem; }
+nav h1 { margin: 0; font-size: 1.5rem; }
+
+.button {
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  background: #ffcf3f;
+  color: #2a1656;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Scratch stages are 4:3; the extra height fits the packager's flag/stop bar. */
+iframe {
+  display: block;
+  width: min(100%, 960px, calc((100vh - 180px) * 4 / 3));
+  aspect-ratio: 480 / 400;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #000;
+}

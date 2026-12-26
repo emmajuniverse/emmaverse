@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play · Emmaverse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="play">
+  <nav>
+    <a class="button" href="./">← All projects</a>
+    <h1 id="title"></h1>
+  </nav>
+  <main>
+    <iframe id="player" title="Project player" allow="autoplay; fullscreen; gamepad" allowfullscreen hidden></iframe>
+    <p id="description"></p>
+    <p id="missing" class="empty" hidden>Hmm, that project wasn't found.</p>
+  </main>
+  <script src="projects.js"></script>
+  <script src="play.js"></script>
+</body>
+</html>
