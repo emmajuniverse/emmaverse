@@ -1,4 +1,4 @@
-sconst id = new URLSearchParams(location.search).get("project");
+const id = new URLSearchParams(location.search).get("project");
 const project = PROJECTS.find((p) => p.id === id);
 
 if (project) {
