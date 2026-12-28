@@ -7,7 +7,14 @@ if (project) {
   document.getElementById("description").textContent = project.description || "";
 
   const player = document.getElementById("player");
-  player.src = "projects/" + encodeURIComponent(project.id) + "/index.html";
+  // Big games have a scratchId and are loaded from Scratch by TurboWarp.
+  // The others are files in the projects folder.
+  if (project.scratchId) {
+    player.src = "https://turbowarp.org/" + encodeURIComponent(project.scratchId) + "/embed";
+    player.classList.add("embed");
+  } else {
+    player.src = "projects/" + encodeURIComponent(project.id) + "/index.html";
+  }
   player.hidden = false;
   player.addEventListener("load", () => player.focus());
 } else {

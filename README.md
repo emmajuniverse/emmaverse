@@ -162,6 +162,31 @@ git push
 
 ---
 
+## Big games (over 100 MB)
+
+GitHub won't take a file bigger than 100 MB. For a big game, don't put a file in your website. Show it straight from Scratch instead, using TurboWarp.
+
+To check a file's size, click it once in Finder and press **Command + I**.
+
+1. On Scratch, open your game's page and make sure it is **shared**. This way doesn't work for unshared games.
+2. Copy the number from the address. In `https://scratch.mit.edu/projects/1083921048/` the number is `1083921048`.
+3. Do step 1 above (get the latest copy).
+4. Add your game to `projects.js` as in step 5, with one extra part, `scratchId`:
+
+```js
+  { id: "big-game", title: "Big Game", emoji: "🐉", description: "It's huge!", scratchId: "1083921048" },
+```
+
+5. Do steps 6 and 7. You don't need a folder in `projects`.
+
+Good to know:
+
+- The game on your website changes when you change the shared game on Scratch.
+- It only works while the game stays shared, and while Scratch and TurboWarp are online.
+- If a big file is already in your `projects` folder, delete that game's folder **before** you run `git add`. If you already ran `git commit`, ask for help.
+
+---
+
 ## Change or remove a game
 
 - **New version of a game:** do steps 1 to 3, replace the old `index.html` in that game's folder, then do steps 6 and 7.
