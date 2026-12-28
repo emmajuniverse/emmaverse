@@ -8,6 +8,7 @@ if (!loaded) empty.textContent = "Oops! There's a typo in projects.js.";
 for (const project of loaded ? PROJECTS : []) {
   const card = document.createElement("a");
   card.className = "card";
+  if (project.imageOnly) card.classList.add("image-only");
   card.href = "play.html?project=" + encodeURIComponent(project.id);
 
   const add = (tag, className, text) => {
@@ -16,9 +17,19 @@ for (const project of loaded ? PROJECTS : []) {
     el.textContent = text;
     card.append(el);
   };
-  add("span", "emoji", project.emoji || "🎮");
-  add("h2", "", project.title);
-  add("p", "", project.description || "");
+  if (project.thumbnail) {
+    const image = document.createElement("img");
+    image.className = "thumbnail";
+    image.src = project.thumbnail;
+    image.alt = project.title + " thumbnail";
+    card.append(image);
+  } else {
+    add("span", "emoji", project.emoji || "🎮");
+  }
+  if (!project.imageOnly) {
+    add("h2", "", project.title);
+    add("p", "", project.description || "");
+  }
 
   grid.append(card);
 }

@@ -29,8 +29,22 @@ main { max-width: 960px; margin: 0 auto; padding: 1rem; }
   color: #2a1656;
   text-decoration: none;
   transition: transform 0.15s;
+  overflow: hidden;
 }
 .card:hover, .card:focus-visible { transform: translateY(-6px) rotate(-1deg); }
+.card.image-only { padding: 0; }
+.card.image-only .thumbnail {
+  width: 100%;
+  margin: 0;
+}
+.card .thumbnail {
+  display: block;
+  width: calc(100% + 2rem);
+  max-width: none;
+  aspect-ratio: 4 / 3;
+  margin: -1.5rem -1rem 1rem;
+  object-fit: cover;
+}
 .card .emoji { font-size: 3.5rem; }
 .card h2 { margin: 0.5rem 0 0.25rem; }
 .card p { margin: 0; }
