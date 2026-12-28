@@ -21,7 +21,7 @@ The example below uses a game called **Cat Chase**. Use your own game's name ins
 2. Go to your website's folder. Type or paste this, then press **Return**:
 
 ```bash
-cd ~/emmaverse
+cd ~/workplace/emmaverse
 ```
 
 3. Get the latest copy from the internet:
