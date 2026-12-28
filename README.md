@@ -128,7 +128,7 @@ const PROJECTS = [
 
 ### Step 7: Send it to the real website
 
-Go back to your first Terminal window (or open a new one and run `cd ~/emmaverse`).
+Go back to your first Terminal window (or open a new one and run `cd ~/workplace/emmaverse`).
 
 1. See what you changed:
 
@@ -176,7 +176,7 @@ git push
 | "First project coming soon!" | Your line isn't in `projects.js`, or you haven't saved it. |
 | An error page where the game should be | The folder name must match `id`, and the file must be called `index.html`. |
 | The real website hasn't changed | Did you run `git commit` *and* `git push`? Then wait a few minutes. |
-| `not a git repository` | Run `cd ~/emmaverse` first. |
+| `not a git repository` | Run `cd ~/workplace/emmaverse` first. |
 | `git push` says `rejected` | Run `git pull`, then `git push` again. If you see `CONFLICT`, ask for help. |
 | `could not read Username` or `Authentication failed` | Run `gh auth login`, then `gh auth setup-git`. |
 | Terminal shows `quote>` | A `"` is missing. Press **Control + C** and type the command again. |
@@ -207,10 +207,11 @@ gh auth login
 gh auth setup-git
 ```
 
-3. Copy the website onto the computer. (Skip this if there is already an `emmaverse` folder in the home folder.)
+3. Copy the website onto the computer. (Skip this if there is already an `emmaverse` folder in the `workplace` folder.)
 
 ```bash
-gh repo clone emmajuniverse/emmaverse ~/emmaverse
+mkdir -p ~/workplace
+gh repo clone emmajuniverse/emmaverse ~/workplace/emmaverse
 ```
 
 4. Set the name and email shown publicly on every change. Use the first name only, and the private `noreply` address from https://github.com/settings/emails (tick **Keep my email addresses private**):
