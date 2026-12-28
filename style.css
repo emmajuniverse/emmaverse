@@ -23,7 +23,7 @@ main { max-width: 960px; margin: 0 auto; padding: 1rem; }
 
 .card {
   display: block;
-  padding: 1.5rem 1rem;
+  padding: 2rem 1rem 1.5rem;
   border-radius: 1.25rem;
   background: #fff;
   color: #2a1656;
@@ -51,8 +51,32 @@ main { max-width: 960px; margin: 0 auto; padding: 1rem; }
 
 .empty { font-size: 1.4rem; margin-top: 3rem; }
 
-nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1rem; }
-nav h1 { margin: 0; font-size: 1.5rem; }
+nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  min-height: 140px;
+  padding: 2rem 1rem;
+}
+nav h1 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  margin: 0;
+  font-size: 1.5rem;
+}
+nav #title-image {
+  display: block;
+  max-width: min(520px, 70vw);
+  max-height: 108px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.play main { padding-top: 0; }
 
 .button {
   padding: 0.5rem 1rem;

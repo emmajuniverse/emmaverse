@@ -1,10 +1,17 @@
-const id = new URLSearchParams(location.search).get("project");
+sconst id = new URLSearchParams(location.search).get("project");
 const project = PROJECTS.find((p) => p.id === id);
 
 if (project) {
   document.title = project.title + " · Emmaverse";
-  document.getElementById("title").textContent = project.title;
-  document.getElementById("description").textContent = project.description || "";
+  const title = document.getElementById("title");
+  const titleImage = document.getElementById("title-image");
+  if (project.titleImage) {
+    titleImage.src = project.titleImage;
+    titleImage.alt = project.title;
+    titleImage.hidden = false;
+  } else {
+    title.textContent = project.title;
+  }
 
   const player = document.getElementById("player");
   // Big games have a scratchId and are loaded from Scratch by TurboWarp.
