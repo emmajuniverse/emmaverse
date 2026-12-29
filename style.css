@@ -30,7 +30,7 @@ header .home-logo {
 main { width: 100%; max-width: 960px; margin: 0 auto; padding: 1rem; }
 
 .site-footer {
-  width: min(180px, calc((100% - 2rem) / 5));
+  width: min(540px, calc(100% - 2rem));
   margin: auto;
 }
 .site-footer img {
