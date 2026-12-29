@@ -2,6 +2,8 @@
 [hidden] { display: none !important; }
 
 body {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   min-height: 100vh;
   font-family: "Trebuchet MS", system-ui, sans-serif;
@@ -10,10 +12,32 @@ body {
   text-align: center;
 }
 
+.home {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("images/home-background.jpg");
+}
+
 header { padding: 3rem 1rem 1rem; }
 header h1 { margin: 0; font-size: clamp(2.2rem, 8vw, 3.5rem); }
+header .home-logo {
+  display: block;
+  width: min(360px, 45vw);
+  height: auto;
+  margin: 0 auto;
+}
 
-main { max-width: 960px; margin: 0 auto; padding: 1rem; }
+main { width: 100%; max-width: 960px; margin: 0 auto; padding: 1rem; }
+
+.site-footer {
+  width: min(180px, calc((100% - 2rem) / 5));
+  margin: auto;
+}
+.site-footer img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 .grid {
   display: grid;
@@ -79,12 +103,29 @@ nav #title-image {
 .play main { padding-top: 0; }
 
 .button {
-  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8.55rem;
+  height: 2.1875rem;
+  padding: 0;
   border-radius: 2rem;
-  background: #ffcf3f;
+  background: transparent;
   color: #2a1656;
   font-weight: bold;
   text-decoration: none;
+}
+.button img {
+  display: block;
+  width: auto;
+  height: 200%;
+  object-fit: contain;
+  transition: transform 180ms ease-out;
+}
+.button:hover img,
+.button:focus-visible img { transform: rotate(-8deg); }
+@media (prefers-reduced-motion: reduce) {
+  .button img { transition: none; }
 }
 
 /* Scratch stages are 4:3; the extra height fits the packager's flag/stop bar. */

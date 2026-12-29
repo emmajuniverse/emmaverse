@@ -2,7 +2,10 @@ const id = new URLSearchParams(location.search).get("project");
 const project = PROJECTS.find((p) => p.id === id);
 
 if (project) {
-  document.title = project.title + " · Emmaverse";
+  document.title = project.title + " · Batfish Empire";
+  if (project.background) {
+    document.body.style.backgroundImage = `url("${project.background}")`;
+  }
   const title = document.getElementById("title");
   const titleImage = document.getElementById("title-image");
   if (project.titleImage) {
