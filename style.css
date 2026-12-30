@@ -18,7 +18,7 @@ body {
     url("images/home-background.jpg");
 }
 
-header { padding: 3rem 1rem 1rem; }
+header { padding: 5rem 1rem 3rem; }
 header h1 { margin: 0; font-size: clamp(2.2rem, 8vw, 3.5rem); }
 header .home-logo {
   display: block;
@@ -31,11 +31,12 @@ main { width: 100%; max-width: 960px; margin: 0 auto; padding: 1rem; }
 
 .site-footer {
   width: min(540px, calc(100% - 2rem));
-  margin: auto;
+  margin: 3rem auto;
 }
 .site-footer img {
   display: block;
-  width: 100%;
+  width: 50%;
+  margin: 0 auto;
   height: auto;
 }
 
